@@ -1,0 +1,81 @@
+<ion-content class="payments-content">
+
+  <div class="payments-container">
+
+    <!-- HEADER -->
+    <div class="header">
+
+      <h2>
+        <ion-icon name="card-outline"></ion-icon>
+        Payment History
+      </h2>
+
+      <div class="revenue-box">
+        Total Revenue:
+        <span>${{totalRevenue}}</span>
+      </div>
+
+    </div>
+
+
+    <!-- TABLE -->
+    <div class="table-box">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let p of paidAppointments">
+
+            <td>{{p.bookingId}}</td>
+
+            <td>{{p.patient}}</td>
+
+            <td>{{p.doctorName}}</td>
+
+            <td>{{p.date}}</td>
+
+            <td>{{p.time}}</td>
+
+            <td class="amount">
+              ${{p.amount}}
+            </td>
+
+            <td>
+              <span class="paid">
+                Paid
+              </span>
+            </td>
+
+          </tr>
+
+          <!-- EMPTY -->
+          <tr *ngIf="paidAppointments.length === 0">
+
+            <td colspan="7" class="empty">
+              No payments found
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</ion-content>

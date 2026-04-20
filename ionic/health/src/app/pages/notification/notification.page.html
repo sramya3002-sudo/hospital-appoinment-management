@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Admin Dashboard</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleNotifications()" class="bell-btn">
+        <ion-icon name="notifications-outline"></ion-icon>
+        <ion-badge *ngIf="notifications.length > 0" color="danger">
+          {{ notifications.length }}
+        </ion-badge>
+      </ion-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Notification Panel -->
+  <div class="notification-panel" *ngIf="showNotifications">
+
+    <div class="panel-header">
+      <h2>Notifications</h2>
+    </div>
+
+    <div class="notification-list">
+
+      <div class="notification-item" *ngFor="let n of notifications">
+        <div class="icon" [ngClass]="n.type">
+          <ion-icon [name]="n.icon"></ion-icon>
+        </div>
+
+        <div class="content">
+          <h3>{{ n.title }}</h3>
+          <p>{{ n.subtitle }}</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>

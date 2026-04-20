@@ -1,0 +1,175 @@
+.booking-content {
+
+  --background: #f4f6fb;
+
+  /* IMPORTANT */
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  height: 100%;
+
+}
+
+.booking-container {
+
+  width: 880px;
+  height: 520px;
+
+  display: flex;
+
+  background: white;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+
+}
+
+
+/* LEFT */
+.left-section{
+
+  width:50%;
+  padding:35px;
+  text-align:center;
+
+}
+
+
+/* RIGHT */
+.right-section{
+
+  width:50%;
+  padding:35px;
+
+  background:linear-gradient(135deg,#2d6cdf,#1b4db1);
+
+  color:white;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+
+}
+
+
+/* STEPS */
+.steps{
+
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:30px;
+
+}
+
+.circle{
+
+  width:32px;
+  height:32px;
+
+  border-radius:50%;
+
+  background:#2d6cdf;
+
+  color:white;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+}
+
+.label{
+
+  font-size:12px;
+  margin-top:5px;
+
+}
+
+
+/* SUCCESS ICON */
+.success-icon{
+
+  width:70px;
+  height:70px;
+
+  border-radius:50%;
+
+  background:#d1fae5;
+
+  color:#22c55e;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  margin:20px auto;
+
+  font-size:30px;
+
+}
+
+
+/* SUMMARY BOX */
+.summary-box{
+
+  background:#f3f4f6;
+
+  padding:15px;
+
+  border-radius:10px;
+
+  margin-top:15px;
+
+}
+
+.row{
+
+  display:flex;
+  justify-content:space-between;
+
+  margin:8px 0;
+
+}
+
+
+/* WHATSAPP BOX */
+.whatsapp-box{
+
+  background:#dcfce7;
+
+  padding:12px;
+
+  border-radius:10px;
+
+  margin-top:15px;
+
+  color:#166534;
+
+}
+.secure-badge {
+  background: rgba(255,255,255,0.2);
+  padding: 6px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  margin-bottom: 18px;
+  width: fit-content;
+}
+ion-content.booking-content::part(scroll) {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+}
+.payment-btn{
+  margin-top:20px;
+  --background:#2d6cdf;
+}

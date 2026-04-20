@@ -1,0 +1,162 @@
+/* ===============================
+   PROFILE CARD (Modern Medical UI)
+================================== */
+
+.profile-card {
+  margin-bottom: 24px;
+  border-radius: 16px;
+  background: #ffffff;     /* changed */
+  color: #222;             /* changed */
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+}
+
+.profile-card ion-card-content {
+  padding: 20px;
+}
+
+.profile-card ion-card-content p {
+  margin: 6px 0;
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+/* ===============================
+   SEGMENT TABS (Clean Style)
+================================== */
+
+.tabs-segment {
+  margin-bottom: 20px;
+  border-radius: 12px;
+  padding: 5px;
+  background: #f4f6f9;
+  --indicator-color: #2a5298;
+  --color-checked: #2a5298;
+  --color: #555;
+}
+
+/* ===============================
+   TAB CARDS
+================================== */
+
+.tab-card {
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: 0.2s ease;
+  padding: 10px;
+}
+
+.tab-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+/* Accent Borders */
+.appointments-card { border-left: 4px solid #2a5298; }
+.prescriptions-card { border-left: 4px solid #28a745; }
+.notes-card { border-left: 4px solid #ffc107; }
+.history-card { border-left: 4px solid #dc3545; }
+
+/* ===============================
+   TIMELINE NOTES
+================================== */
+
+.timeline-note {
+  padding: 12px 16px;
+  background-color: #f9fafc;
+  border-left: 4px solid #2a5298;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.timeline-date {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #6c757d;
+  font-size: 13px;
+}
+
+/* ===============================
+   CHIPS
+================================== */
+
+ion-chip {
+  margin: 6px 6px 0 0;
+  font-size: 13px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+/* ===============================
+   ION ITEMS
+================================== */
+
+ion-item {
+  --background: transparent;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+ion-item:last-child {
+  border-bottom: none;
+}
+.loading-screen{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#f5f6f8;
+  z-index:999;
+}
+
+.dot-spinner{
+  display:flex;
+  gap:10px;
+}
+
+.dot-spinner div{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#ff5c5c;
+  animation: bounce 0.6s infinite alternate;
+}
+
+.dot-spinner div:nth-child(2){
+  background:#ffa552;
+  animation-delay:0.2s;
+}
+
+.dot-spinner div:nth-child(3){
+  background:#5cc8ff;
+  animation-delay:0.4s;
+}
+
+.dot-spinner div:nth-child(4){
+  background:#8bc34a;
+  animation-delay:0.6s;
+}
+
+@keyframes bounce{
+  from{
+    transform:translateY(0px);
+  }
+  to{
+    transform:translateY(-10px);
+  }
+}

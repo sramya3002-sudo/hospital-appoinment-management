@@ -1,0 +1,97 @@
+<ion-app>
+
+  <!-- HEADER -->
+   <ion-header *ngIf="!isLoginPage">
+
+
+    <ion-toolbar color="primary">
+      <ion-title size="small">
+        📞 Emergency: +1-234-567-8900 |
+        🕒 Mon–Sat: 8:00 AM - 8:00 PM |
+        📍 Tirunelveli, TamilNadu
+      </ion-title>
+    </ion-toolbar>
+
+
+    <ion-toolbar color="light">
+
+      <div class="title-wrapper">
+
+        <div class="logo">
+          <div class="logo-box">
+            <ion-icon name="business-outline"></ion-icon>
+          </div>
+
+          <div class="title-container">
+            <div class="main-text">MediCare</div>
+            <div class="sub-text">Hospital & Research Centre</div>
+          </div>
+        </div>
+
+        <ion-buttons slot="end">
+          <ion-button routerLink="/home">Home</ion-button>
+          <ion-button routerLink="/doctors">Doctors</ion-button>
+          <ion-button routerLink="/book">Book Appointment</ion-button>
+          <ion-button routerLink="/login">Login</ion-button>
+          <ion-button fill="clear" (click)="openLocation()">
+        📍 Find Us
+         </ion-button>
+
+        </ion-buttons>
+
+      </div>
+
+    </ion-toolbar>
+
+  </ion-header>
+
+
+  <!-- ONLY THIS (no ion-content here) -->
+<ion-content class="ion-padding">
+
+  <ion-router-outlet (activate)="checkRoute()"></ion-router-outlet>
+    <div class="location-overlay" *ngIf="showLocation">
+
+    <div class="location-modal">
+
+      <h3>Our Location</h3>
+
+      <div id="map"></div>
+
+      <ion-button expand="block"
+                  class="direction-btn"
+                  (click)="openDirections()">
+        📍 Get Directions
+      </ion-button>
+
+      <button class="close-btn" (click)="closeLocation()">Close</button>
+
+    </div>
+
+  </div>
+
+
+</ion-content>
+
+
+
+  <!-- FOOTER -->
+<ion-footer *ngIf="!isLoginPage">
+    <ion-toolbar color="dark">
+
+      <div class="footer-logo">
+
+        <div class="logo-box">
+          <ion-icon name="business-outline"></ion-icon>
+        </div>
+
+        <div class="footer-text">
+          © 2026 MediCare Hospital
+        </div>
+
+      </div>
+
+    </ion-toolbar>
+  </ion-footer>
+
+</ion-app>

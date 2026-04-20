@@ -1,0 +1,90 @@
+<ion-content fullscreen class="profile-content">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="avatar">
+      <img src="assets/doctor1.jpg" alt="Doctor Photo">
+    </div>
+    <h2>{{ doctor.name }}</h2>
+    <p class="speciality">{{ doctor.speciality }}</p>
+    <div class="rating">
+      <ng-container *ngFor="let star of [1,2,3,4,5]; let i = index">
+        <ion-icon [name]="i < doctor.rating ? 'star' : 'star-outline'" class="star"></ion-icon>
+      </ng-container>
+      ({{ doctor.reviewsCount }} Reviews)
+    </div>
+  </div>
+
+  <!-- QUICK INFO -->
+  <div class="card info-card">
+    <div class="info-grid">
+<div class="info-box">
+  <ion-icon name="medal" class="icon-experience"></ion-icon> <!-- filled medal -->
+  <h4>{{ doctor.experience }}+</h4>
+  <p>Experience</p>
+</div>
+<div class="info-box">
+  <ion-icon name="people" class="icon-patients"></ion-icon> <!-- filled people -->
+  <h4>{{ doctor.patients }}+</h4>
+  <p>Patients</p>
+</div>
+<div class="info-box">
+  <ion-icon name="star" class="icon-rating"></ion-icon> <!-- filled star -->
+  <h4>{{ doctor.rating }}</h4>
+  <p>Rating</p>
+</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="card">
+    <h3>About Doctor</h3>
+    <p>{{ doctor.about }}</p>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="card">
+    <h3>Education</h3>
+    <p *ngFor="let edu of doctor.education">{{ edu }}</p>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="card">
+    <h3>Services</h3>
+    <ul>
+      <li *ngFor="let service of doctor.services">{{ service }}</li>
+    </ul>
+  </div>
+
+  <!-- CLINIC TIMINGS -->
+  <div class="card">
+    <h3>Clinic Timings</h3>
+    <p *ngFor="let timing of doctor.timings">{{ timing }}</p>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="card">
+    <h3>Contact</h3>
+    <p>📍 {{ doctor.contact.address }}</p>
+    <p>📞 {{ doctor.contact.phone }}</p>
+    <p>✉ {{ doctor.contact.email }}</p>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="card">
+    <h3>Patient Reviews</h3>
+    <div class="review" *ngFor="let review of doctor.reviews">
+      <ng-container *ngFor="let star of [1,2,3,4,5]; let i = index">
+        <ion-icon [name]="i < review.stars ? 'star' : 'star-outline'" class="star"></ion-icon>
+      </ng-container>
+      <p>{{ review.comment }}</p>
+      <small>- {{ review.user }}</small>
+    </div>
+  </div>
+
+  <!-- BOOK BUTTON -->
+ <!--  <ion-button expand="block" class="book-btn" routerLink="/book1">
+    Book Appointment
+  </ion-button> -->
+
+</ion-content>

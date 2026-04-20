@@ -1,0 +1,251 @@
+<ion-content class="dashboard-content">
+
+  <div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+      <div class="logo">
+        <ion-icon name="business-outline"></ion-icon>
+        <span>MediCare</span>
+      </div>
+
+      <ul class="menu">
+
+        <li class="active">
+          <ion-icon name="grid-outline"></ion-icon>
+          Dashboard
+        </li>
+
+        <li routerLink="/appointment" routerLinkActive="active">
+          <ion-icon name="calendar-outline"></ion-icon>
+          Appointments
+        </li>
+
+        <li routerLink="/patients" [routerLinkActive]="['active']">
+          <ion-icon name="people-outline"></ion-icon>
+          <span>Patients</span>
+        </li>
+
+        <li>
+          <i class="fa-solid fa-stethoscope icon"></i>
+          Doctors
+        </li>
+
+
+<li routerLink="/payments" routerLinkActive="active">
+  <ion-icon name="card-outline"></ion-icon>
+  Payments
+</li>
+
+
+      </ul>
+     <div class="logout" (click)="logout()">
+    <ion-icon name="log-out-outline"></ion-icon>
+    Logout
+    </div>
+
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="main">
+
+      <!-- Topbar -->
+      <div class="topbar">
+
+        <h2>Dashboard Overview</h2>
+
+        <div class="top-icons">
+
+<div class="notification-wrapper">
+
+  <div class="bell" (click)="toggleNotifications()">
+    <ion-icon name="notifications-outline"></ion-icon>
+
+    <span class="badge" *ngIf="notifications.length > 0">
+      {{notifications.length}}
+    </span>
+  </div>
+
+  <div class="notification-dropdown" *ngIf="showNotifications">
+
+    <div class="dropdown-header">
+      <h3>Notifications</h3>
+      <span class="mark-read" (click)="markAllRead()">Mark all as read</span>
+    </div>
+
+    <div class="dropdown-body">
+
+      <div class="notify-item" *ngFor="let n of notifications">
+
+    <div class="notify-icon" [ngClass]="'notify-' + n.color">
+    <ion-icon [name]="n.icon"></ion-icon>
+      </div>
+        <div class="notify-content">
+          <h4>{{n.title}}</h4>
+          <p>{{n.message}}</p>
+        </div>
+
+      </div>
+
+      <div *ngIf="notifications.length === 0" class="empty">
+        No Notifications
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+          <div class="profile">
+            <img src="assets/profile.png">
+            <div>
+              <p class="name">Admin User</p>
+              <small>Super Admin</small>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Cards -->
+      <div class="cards">
+
+        <!-- Total Appointments -->
+        <div class="card">
+          <div class="icon-box blue">
+            <ion-icon name="calendar-outline"></ion-icon>
+          </div>
+          <div>
+            <p>Total Appointments</p>
+            <h3>{{totalAppointments}}</h3>
+          </div>
+        </div>
+
+
+        <!-- New Patients -->
+        <div class="card">
+          <div class="icon-box green">
+            <ion-icon name="people-outline"></ion-icon>
+          </div>
+          <div>
+            <p>New Patients</p>
+            <h3>{{newPatients}}</h3>
+          </div>
+        </div>
+
+
+        <!-- Active Doctors -->
+        <div class="card">
+          <div class="icon-box purple">
+            <i class="fa-solid fa-stethoscope"></i>
+          </div>
+          <div>
+            <p>Active Doctors</p>
+            <h3>{{activeDoctors}}</h3>
+          </div>
+        </div>
+
+
+        <!-- Revenue -->
+        <div class="card">
+          <div class="icon-box orange">
+            <ion-icon name="cash-outline"></ion-icon>
+          </div>
+          <div>
+            <p>Revenue</p>
+            <h3>{{revenue}}</h3>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- Bottom Section -->
+      <div class="bottom-section">
+
+
+        <!-- Recent Appointments -->
+        <div class="recent-box">
+
+          <h3>Recent Appointments</h3>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Patient Name</th>
+                <th>Doctor</th>
+                <th>Time</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let a of appointments">
+
+                <td>{{a.patient}}</td>
+                <td>{{a.doctorName}}</td>
+                <td>{{a.time}}</td>
+                <td>{{a.date}}</td>
+
+                <td>
+                  <span class="status" [ngClass]="a.status?.toLowerCase()">
+                    {{a.status}}
+                  </span>
+                </td>
+
+              </tr>
+
+              <tr *ngIf="appointments.length === 0">
+                <td colspan="5">No appointments found</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+        <!-- Today's Schedule -->
+        <div class="schedule-box">
+
+  <h3>Today's Schedule</h3>
+
+ <div
+  *ngFor="let s of todaySchedules"
+  class="schedule-item"
+  [ngClass]="s.color">
+
+
+    <span>{{s.time}}</span>
+
+    <div>
+      <b>{{s.patient}}</b>
+      <p>{{s.doctorName}}</p>
+    </div>
+
+  </div>
+
+  <div *ngIf="todaySchedules.length === 0">
+    No schedule today
+  </div>
+
+</div>
+
+        </div>
+
+
+      </div>
+
+    </div>
+<!--
+  </div> -->
+
+</ion-content>

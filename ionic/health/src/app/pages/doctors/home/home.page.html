@@ -1,0 +1,162 @@
+<ion-content>
+
+  <div class="hero">
+
+    <div class="left">
+<h1>
+  <span class="line1">Your Health,</span><br>
+  <span class="line2">Our Priority</span>
+</h1>
+
+      <p>
+        Book appointments with top specialists easily.
+        Get WhatsApp reminders and manage your healthcare journey seamlessly.
+      </p>
+
+      <ion-button color="light">
+        📅 Book Appointment
+      </ion-button>
+
+      <ion-button fill="outline" color="light">
+        View Doctors
+      </ion-button>
+    </div>
+
+    <div class="right">
+      <div class="card">
+         <i class="fa-solid fa-stethoscope icon"></i>
+
+        <h2>50+</h2>
+        <p>Expert Doctors</p>
+      </div>
+
+      <div class="card">
+        <ion-icon name="heart-outline" class="icon"></ion-icon>
+
+        <h2>10K+</h2>
+        <p>Happy Patients</p>
+      </div>
+
+      <div class="card">
+        <ion-icon name="calendar-outline" class="icon"></ion-icon>
+
+        <h2>25K+</h2>
+        <p>Appointments</p>
+      </div>
+
+      <div class="card">
+        <ion-icon name="pulse-outline" class="icon"></ion-icon>
+         <h2>99%</h2>
+        <p>Success Rate</p>
+      </div>
+    </div>
+</div>
+
+
+  <div class="about-section">
+    <h2>Why Choose Us?</h2>
+    <p>
+      We provide trusted healthcare services with experienced doctors,
+      modern facilities, and instant appointment booking.
+    </p>
+
+    <div class="features">
+      <div class="feature-box">
+        🏥 Multi-Speciality Care
+      </div>
+
+      <div class="feature-box">
+        ⏰ Easy Online Booking
+      </div>
+
+      <div class="feature-box">
+        📲 WhatsApp Reminders
+      </div>
+
+      <div class="feature-box">
+        💳 Secure Payments
+      </div>
+    </div>
+  </div>
+
+ <!-- <div class="map-section">
+  <h2>Find Us Here</h2>
+  <div id="map"></div>
+</div> -->
+
+
+  <!-- AI POPUP -->
+  <div class="ai-overlay" *ngIf="showAI">
+    <div class="ai-modal">
+
+      <h3>Smart Consultation Assistant</h3>
+
+      <textarea
+        [(ngModel)]="symptoms"
+        placeholder="Type your symptoms...">
+      </textarea>
+
+      <button (click)="checkSymptoms()">Check</button>
+
+      <div *ngIf="loading" class="typing">
+        🤖 Analyzing symptoms...
+      </div>
+
+      <div *ngIf="suggestedDoctor" class="result">
+        <p>Recommended:</p>
+        <h4>{{ suggestedDoctor }}</h4>
+
+        <button class="continue-btn" (click)="goToBooking()">
+          Continue Booking
+        </button>
+      </div>
+
+      <span class="close" (click)="closeAI()">✖</span>
+
+    </div>
+  </div>
+<!-- 🤖 Advanced AI Greeting -->
+<div class="ai-greeting" *ngIf="showGreeting" (click)="opensAI()">
+  <span class="typing-text">
+    Hi! I can help you find the right doctor.
+  </span>
+</div>
+
+</ion-content>
+<!-- 🤖 Animated Floating AI Button -->
+<ion-fab vertical="bottom" horizontal="end" slot="fixed">
+  <div class="ai-container" (click)="openAI()">
+
+    <div class="ai-glow"></div>
+
+    <ion-fab-button class="ai-fab">
+      🧠
+    </ion-fab-button>
+
+    <span class="ai-label">AI Assistant</span>
+
+  </div>
+</ion-fab>
+<!-- LOCATION POPUP -->
+<!-- <ion-button fill=" " color="light" (click)="openLocation()">
+  📍 Find Us
+</ion-button>
+<div class="location-overlay" *ngIf="showLocation">
+
+  <div class="location-modal">
+
+    <h3>Our Location</h3>
+
+    <div id="map"></div>
+    <ion-button expand="block"
+                class="direction-btn"
+                (click)="openDirections()">
+      📍 Get Directions
+    </ion-button>
+
+    <button class="close-btn" (click)="closeLocation()">Close</button>
+
+  </div>
+
+</div>
+ -->

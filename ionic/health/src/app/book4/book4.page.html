@@ -1,0 +1,115 @@
+<ion-content class="payment-content">
+
+  <div class="payment-container">
+
+    <!-- LEFT : BOOKING SUMMARY -->
+    <div class="left-section">
+
+      <h2 class="summary-title">Booking Summary</h2>
+
+      <!-- Doctor Card -->
+      <div class="doctor-card">
+        <div class="avatar" [ngClass]="doctorColor">
+          {{doctorInitial}}
+        </div>
+
+        <div>
+          <div class="doctor-name">{{doctorName}}</div>
+          <div class="doctor-special">Cardiologist</div>
+        </div>
+      </div>
+
+      <!-- Details -->
+      <div class="details">
+        <div class="row">
+          <span>Date</span>
+          <span>{{selectedDate}}</span>
+        </div>
+        <div class="row">
+          <span>Time</span>
+          <span>{{selectedTime}}</span>
+        </div>
+        <div class="row">
+          <span>Booking ID</span>
+          <span>{{bookingId}}</span>
+        </div>
+      </div>
+
+      <!-- Price -->
+      <div class="price">
+        <div class="row">
+          <span>Consultation Fee</span>
+          <span>$120</span>
+        </div>
+        <div class="row">
+          <span>Service Charge</span>
+          <span>$10</span>
+        </div>
+        <div class="row discount">
+          <span>Discount</span>
+          <span>- $10</span>
+        </div>
+      </div>
+
+      <div class="total">
+        <span>Total</span>
+        <span>$120</span>
+      </div>
+
+    </div>
+
+    <!-- RIGHT : PAYMENT -->
+    <div class="right-section">
+
+      <h2>Payment Method</h2>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <span class="active">Credit Card</span>
+        <span>UPI / GPay</span>
+        <span>Net Banking</span>
+      </div>
+
+      <!-- Card number -->
+      <label>Card Number</label>
+      <input type="text"
+             [(ngModel)]="cardNumber"
+             placeholder="1234 5678 9012 3456">
+
+      <!-- Name -->
+      <label>Name on Card</label>
+      <input type="text"
+             [(ngModel)]="cardName"
+             placeholder="John Doe">
+
+      <!-- Expiry -->
+      <label>Expiry</label>
+      <input type="text"
+             [(ngModel)]="expiry"
+             placeholder="MM / YY">
+
+      <!-- CVV -->
+      <label>CVV</label>
+      <input type="password"
+             [(ngModel)]="cvv"
+             placeholder="***">
+
+      <!-- Pay button -->
+      <ion-button expand="block"
+                  color="success"
+                  (click)="payNow()">
+        Pay Now
+      </ion-button>
+
+      <!-- Cancel button -->
+      <ion-button expand="block"
+                  color="danger"
+                  (click)="cancelAppointment()">
+        Cancel Appointment
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>

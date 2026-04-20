@@ -1,0 +1,161 @@
+.payment-content{
+  --background:#f4f6fb;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.payment-container{
+
+  width:900px;
+  height:520px;
+
+  display:flex;
+
+  background:white;
+
+  border-radius:18px;
+
+  overflow:hidden;
+
+  box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+
+/* LEFT */
+.left-section{
+
+  width:45%;
+  padding:30px;
+
+  background:linear-gradient(135deg,#2d6cdf,#1b4db1);
+
+  color:white;
+}
+
+
+.summary-title{
+  margin-bottom:20px;
+}
+
+
+.doctor-card{
+
+  display:flex;
+  align-items:center;
+
+  background:rgba(255,255,255,0.1);
+
+  padding:10px;
+
+  border-radius:10px;
+
+  margin-bottom:20px;
+}
+
+
+.avatar{
+
+  width:40px;
+  height:40px;
+
+  border-radius:8px;
+
+  background:white;
+
+  color:#2d6cdf;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-weight:bold;
+
+  margin-right:10px;
+}
+
+
+.details .row,
+.price .row,
+.total{
+
+  display:flex;
+  justify-content:space-between;
+
+  margin:8px 0;
+}
+
+
+.discount{
+  color:#00ffa6;
+}
+
+
+.total{
+
+  margin-top:20px;
+
+  font-size:18px;
+
+  font-weight:bold;
+}
+
+
+/* RIGHT */
+.right-section{
+
+  width:55%;
+  padding:30px;
+}
+
+
+.tabs span{
+
+  margin-right:20px;
+
+  color:gray;
+}
+
+
+.tabs .active{
+
+  color:#2d6cdf;
+
+  font-weight:bold;
+}
+
+
+input{
+
+  width:100%;
+
+  padding:10px;
+
+  margin-bottom:15px;
+
+  border-radius:8px;
+
+  border:1px solid #ccc;
+}
+
+
+.row-flex{
+
+  display:flex;
+
+  gap:10px;
+}
+
+
+.pay-btn{
+
+  margin-top:20px;
+
+  --background:#22c55e;
+}
+:host {
+  ion-content {
+    --overflow: auto;
+  }
+}

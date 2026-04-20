@@ -1,0 +1,192 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Patient Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- 🔄 Loading Screen -->
+  <div *ngIf="loading" class="loading-screen">
+  <div class="dot-spinner">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+</div>
+
+  <!-- ✅ Page Content -->
+  <div *ngIf="!loading">
+
+    <!-- Patient Profile Card -->
+    <ion-card class="profile-card">
+      <ion-card-header>
+        <ion-card-title>{{ patient.name }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>Age:</strong> {{ patient.age }}</p>
+        <p><strong>Blood Group:</strong> {{ patient.bloodGroup }}</p>
+        <p><strong>Phone:</strong> {{ patient.phone }}</p>
+        <p><strong>Total Visits:</strong> {{ patient.totalVisits }}</p>
+        <p><strong>Last Visit:</strong> {{ patient.lastVisit }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Tabs -->
+    <ion-segment value="appointments"
+                 (ionChange)="segmentChanged($event)"
+                 class="tabs-segment">
+
+      <ion-segment-button value="appointments">
+        <ion-icon name="calendar-outline"></ion-icon>
+        Appointments
+      </ion-segment-button>
+
+      <ion-segment-button value="prescriptions">
+        <ion-icon name="medkit-outline"></ion-icon>
+        Prescriptions
+      </ion-segment-button>
+
+      <ion-segment-button value="notes">
+        <ion-icon name="document-text-outline"></ion-icon>
+        Doctor Notes
+      </ion-segment-button>
+
+      <ion-segment-button value="history">
+        <ion-icon name="folder-open-outline"></ion-icon>
+        Medical History
+      </ion-segment-button>
+
+    </ion-segment>
+
+    <div [ngSwitch]="segmentValue">
+
+      <!-- APPOINTMENTS -->
+      <ion-card *ngSwitchCase="'appointments'"
+                class="tab-card appointments-card">
+
+        <ion-card-header>
+          <ion-card-title>Appointments</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <ion-list>
+
+            <ion-item *ngFor="let a of patient.appointments">
+              <ion-icon slot="start" name="person-outline"></ion-icon>
+
+              <ion-label>
+                <h3>{{ a.doctor }}</h3>
+                <p><strong>Specialization:</strong> {{ a.specialization }}</p>
+                <p><strong>Date:</strong> {{ a.date }}</p>
+              </ion-label>
+
+              <ion-badge slot="end"
+                [color]="a.status === 'Completed' ? 'success' : 'warning'">
+                {{ a.status }}
+              </ion-badge>
+            </ion-item>
+
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- PRESCRIPTIONS -->
+      <ion-card *ngSwitchCase="'prescriptions'"
+                class="tab-card prescriptions-card">
+
+        <ion-card-header>
+          <ion-card-title>Prescriptions</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <ion-list>
+
+            <ion-item *ngFor="let p of patient.prescriptions">
+              <ion-icon slot="start" name="medkit-outline"></ion-icon>
+
+              <ion-label>
+                <h3>{{ p.medicine }}</h3>
+                <p>{{ p.duration }}</p>
+              </ion-label>
+
+              <ion-badge slot="end"
+                [color]="p.status === 'Completed' ? 'success' : 'warning'">
+                {{ p.status }}
+              </ion-badge>
+
+              <ion-button slot="end"
+                          fill="outline"
+                          size="small"
+                          (click)="openPrescription()">
+                Download
+              </ion-button>
+
+            </ion-item>
+
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- DOCTOR NOTES -->
+      <ion-card *ngSwitchCase="'notes'"
+                class="tab-card notes-card">
+
+        <ion-card-header>
+          <ion-card-title>Doctor Notes</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+
+          <div *ngFor="let n of patient.notes; let i = index">
+
+            <div class="timeline-date">{{ n.date }}</div>
+
+            <ion-item button (click)="toggleNote(i)">
+              <ion-icon slot="start" name="person-circle-outline"></ion-icon>
+              {{ n.doctor }}
+
+              <ion-icon slot="end"
+                [name]="notesExpanded[i] ? 'chevron-up-outline' : 'chevron-down-outline'">
+              </ion-icon>
+            </ion-item>
+
+            <div *ngIf="notesExpanded[i]" class="timeline-note">
+              {{ n.note }}
+            </div>
+
+          </div>
+
+        </ion-card-content>
+      </ion-card>
+
+      <!-- MEDICAL HISTORY -->
+      <ion-card *ngSwitchCase="'history'"
+                class="tab-card history-card">
+
+        <ion-card-header>
+          <ion-card-title>Medical History</ion-card-title>
+        </ion-card-header>
+
+        <ion-card *ngFor="let mh of patient.medicalHistory">
+
+          <ion-card-content>
+
+            <p><strong>Date:</strong> {{ mh.date }}</p>
+            <p><strong>Diagnosis:</strong> {{ mh.diagnosis }}</p>
+            <p><strong>Medicine:</strong> {{ mh.medicine }}</p>
+            <p><strong>Doctor:</strong> {{ mh.doctor }}</p>
+
+          </ion-card-content>
+
+        </ion-card>
+
+      </ion-card>
+
+    </div>
+
+  </div>
+
+</ion-content>

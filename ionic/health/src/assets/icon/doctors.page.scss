@@ -1,0 +1,82 @@
+.doctor-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding-bottom: 30px;
+}
+
+.doctor-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+  transition: 0.3s;
+
+  width: 100%;
+  min-height: 110px;
+}
+
+.doctor-card:hover {
+  transform: translateY(-5px);
+}
+
+.doctor-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.doctor-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.doctor-info h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.special {
+  color: #2a5298;
+  font-weight: bold;
+}
+
+.fee {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.btn-group {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+}
+ion-content {
+  --padding-bottom: 30px;
+}
+ion-content::part(scroll) {
+  padding-bottom: 40px;
+}
+.search-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+}
+.search-box {
+  flex: 1;
+}
+
+.dropdown {
+  flex: 1;
+  max-width: 150px;
+}
+

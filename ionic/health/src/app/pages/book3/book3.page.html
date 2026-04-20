@@ -1,0 +1,94 @@
+<ion-content class="booking-content">
+
+  <div class="booking-container">
+
+    <!-- LEFT -->
+    <div class="left-section">
+
+      <!-- STEPS -->
+      <div class="steps">
+
+        <div class="step completed">
+          <div class="circle">✓</div>
+          <div class="label">Patient</div>
+        </div>
+
+        <div class="step completed">
+          <div class="circle">✓</div>
+          <div class="label">Doctor</div>
+        </div>
+
+        <div class="step completed">
+          <div class="circle">✓</div>
+          <div class="label">Time</div>
+        </div>
+
+        <div class="step completed">
+          <div class="circle">✓</div>
+          <div class="label">Done</div>
+        </div>
+
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="success-icon">
+        ✓
+      </div>
+
+      <h2>Appointment Confirmed</h2>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+
+        <div class="row">
+          <span>Booking ID</span>
+          <b>{{bookingId}}</b>
+        </div>
+
+        <div class="row">
+          <span>Doctor</span>
+          <b>{{doctorName}}</b>
+        </div>
+
+        <div class="row">
+          <span>Date</span>
+          <b>{{selectedDate}}</b>
+        </div>
+
+        <div class="row">
+          <span>Time</span>
+          <b>{{selectedTime}}</b>
+        </div>
+
+      </div>
+
+      <!-- ✅ BUTTON BELOW SUMMARY -->
+      <ion-button expand="block"
+                  class="payment-btn"
+                  (click)="goPayment()">
+
+        Go to Payment
+
+      </ion-button>
+
+    </div> <!-- END LEFT -->
+
+
+    <!-- RIGHT -->
+    <div class="right-section">
+
+      <div class="secure-badge">
+        🔒 Secure Booking
+      </div>
+
+      <h2>Your appointment is confirmed</h2>
+
+      <p>
+        Booking details shown here.
+      </p>
+
+    </div> <!-- END RIGHT -->
+
+  </div>
+
+</ion-content>

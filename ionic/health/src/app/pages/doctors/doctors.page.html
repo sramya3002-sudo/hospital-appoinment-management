@@ -1,0 +1,81 @@
+<ion-header>
+  <ion-toolbar color="primary">
+ <ion-title>Our Doctors</ion-title>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <div class="search-filter-row">
+      <ion-searchbar
+        placeholder="Search doctor"
+        [(ngModel)]="searchTerm"
+        (ionInput)="filterDoctors()"
+        class="search-box">
+      </ion-searchbar>
+
+      <ion-select
+        placeholder="Specialization"
+        [(ngModel)]="selectedSpecialization"
+        (ionChange)="filterDoctors()"
+        interface="popover"
+        class="dropdown">
+
+        <ion-select-option value="">All</ion-select-option>
+        <ion-select-option value="Cardiologist">Cardiologist</ion-select-option>
+        <ion-select-option value="Dermatologist">Dermatologist</ion-select-option>
+        <ion-select-option value="Neurologist">Neurologist</ion-select-option>
+        <ion-select-option value="Pediatrician">Pediatrician</ion-select-option>
+        <ion-select-option value="Orthopedic">Orthopedic</ion-select-option>
+        <ion-select-option value="Gynecologist">Gynecologist</ion-select-option>
+
+      </ion-select>
+
+    </div>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+
+  <div class="doctor-container">
+
+
+    <div class="doctor-card" *ngFor="let doc of filteredDoctors">
+
+      <img [src]="doc.image || 'assets/default-doctor.png'"
+     alt="Doctor Image"
+     title="Doctor Image"
+     class="doctor-img">
+
+
+      <div class="doctor-info">
+
+        <h2>{{doc.name}}</h2>
+
+        <p class="special">{{doc.specialization}}</p>
+
+        <p>Experience: {{doc.experience}}</p>
+
+        <p class="fee">Fee: ₹{{doc.fee}}</p>
+
+        <div class="btn-group">
+
+          <ion-button size="small"
+                      color="primary"
+                      routerLink="/book">
+            Book Appointment
+          </ion-button>
+
+      <ion-button routerLink="/profile">
+  View Profile
+</ion-button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>
+
+
+

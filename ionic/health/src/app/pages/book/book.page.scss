@@ -1,0 +1,95 @@
+.booking-content {
+  --background: #f4f6fb;
+}
+
+.booking-container {
+  display: flex;
+  max-width: 900px;
+  margin: 40px auto;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* left */
+.left-section {
+  flex: 1;
+  padding: 30px;
+}
+
+/* steps */
+.steps {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.step {
+  text-align: center;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+
+.circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e0e4ec;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.step.active .circle {
+  background: #2d6cdf;
+  color: white;
+}
+
+.step span {
+  font-size: 13px;
+}
+
+/* button */
+.continue-btn {
+  margin-top: 20px;
+  --background: #2d6cdf;
+}
+
+/* right */
+.right-section {
+  flex: 1;
+  padding: 30px;
+  background: linear-gradient(135deg, #2d6cdf, #1b4db1);
+  color: white;
+}
+
+.secure-badge {
+  background: rgba(255,255,255,0.2);
+  padding: 5px 10px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+.steps::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 50px;
+  right: 50px;
+  height: 2px;
+  background: #e0e4ec;
+  z-index: 0;
+}
+.label {
+  font-size: 13px;
+  margin-top: 5px;
+  display: block;
+}
+

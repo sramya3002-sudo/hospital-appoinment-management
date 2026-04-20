@@ -1,0 +1,205 @@
+<ion-header>
+  <ion-toolbar color="primary">
+ <ion-title>Our Doctors</ion-title>
+  </ion-toolbar>
+
+  <ion-toolbar color="primary">
+    <ion-title>Our Doctors</ion-title>
+  </ion-toolbar>
+
+  <!-- Search + Dropdown toolbar -->
+  <ion-toolbar>
+    <div class="search-filter-row">
+
+      <!-- Search box -->
+      <ion-searchbar
+        placeholder="Search doctor"
+        [(ngModel)]="searchTerm"
+        (ionInput)="filterDoctors()"
+        class="search-box">
+      </ion-searchbar>
+
+      <!-- Dropdown -->
+      <ion-select
+        placeholder="Specialization"
+        [(ngModel)]="selectedSpecialization"
+        (ionChange)="filterDoctors()"
+        interface="popover"
+        class="dropdown">
+
+        <ion-select-option value="">All</ion-select-option>
+        <ion-select-option value="Cardiologist">Cardiologist</ion-select-option>
+        <ion-select-option value="Dermatologist">Dermatologist</ion-select-option>
+        <ion-select-option value="Neurologist">Neurologist</ion-select-option>
+        <ion-select-option value="Pediatrician">Pediatrician</ion-select-option>
+        <ion-select-option value="Orthopedic">Orthopedic</ion-select-option>
+        <ion-select-option value="Gynecologist">Gynecologist</ion-select-option>
+
+      </ion-select>
+
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class ="doctor-container">
+    <div class="doctor-card">
+      <img src="assets/doctor1.jpg" alt ="Dr.Ram kumar" class="doctor-img">
+      <div class="doctor-info">
+        <h2>Dr.Ram kumar</h2>
+        <p class="special">Cardiologist</p>
+      <p>Experience: 10years</p>
+      <p class ="fee">fee:500</p>
+      <div class="btn-group">
+        <ion-button size="small" color ="primary" routerLink="/appoinment">Book Appoinment</ion-button>
+        <ion-button size="small"fill="outline"color="primary" routerLink="/doctor-profile">View Profile</ion-button>
+      </div>
+      </div>
+    </div>
+      <div class="doctor-card">
+        <img src="assets/doctor2.jpg" alt ="Dr.Priya sharma" class="doctor-img">
+        <div class="doctor-info">
+
+        <h2>Dr. Priya Sharma</h2>
+
+        <p class="special">Dermatologist</p>
+
+        <p>Experience: 7 Years</p>
+
+        <p class="fee">Fee: ₹400</p>
+
+        <div class="btn-group">
+          <ion-button size="small" color="primary" routerLink="/appointment"> Book Appoinment</ion-button>
+          <ion-button size="small" fill="outline" color="primary" routerLink="/doctor-profile">view Profile</ion-button>
+         </div>
+        </div>
+    </div>
+    <!-- Doctor 3 -->
+   <div class="doctor-card">
+
+  <img src="assets/doctor6.jpg" alt="Dr. Arjun Mehta" class="doctor-img">
+
+  <div class="doctor-info">
+
+    <h2>Dr. Arjun Mehta</h2>
+
+    <p class="special">Neurologist</p>
+
+    <p>Experience: 12 Years</p>
+
+    <p class="fee">Fee: ₹600</p>
+
+    <div class="btn-group">
+
+      <ion-button size="small" color="primary" routerLink="/appointment">
+        Book Appointment
+      </ion-button>
+
+      <ion-button size="small" fill="outline" color="primary" routerLink="/doctor-profile">
+        View Profile
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- Doctor 4 -->
+<div class="doctor-card">
+
+  <img src="assets/doctor4.jpg" alt="Dr. Sneha Reddy" class="doctor-img">
+
+  <div class="doctor-info">
+
+    <h2>Dr. Sneha Reddy</h2>
+
+    <p class="special">Pediatrician</p>
+
+    <p>Experience: 8 Years</p>
+
+    <p class="fee">Fee: ₹450</p>
+
+    <div class="btn-group">
+
+      <ion-button size="small" color="primary" routerLink="/appointment">
+        Book Appointment
+      </ion-button>
+
+      <ion-button size="small" fill="outline" color="primary" routerLink="/doctor-profile">
+        View Profile
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- Doctor 5 -->
+<div class="doctor-card">
+
+  <img src="assets/doctor5.jpg" alt="Dr. Vikram Singh" class="doctor-img">
+
+  <div class="doctor-info">
+
+    <h2>Dr. Vikram Singh</h2>
+
+    <p class="special">Orthopedic</p>
+
+    <p>Experience: 15 Years</p>
+
+    <p class="fee">Fee: ₹700</p>
+
+    <div class="btn-group">
+
+      <ion-button size="small" color="primary" routerLink="/appointment">
+        Book Appointment
+      </ion-button>
+
+      <ion-button size="small" fill="outline" color="primary" routerLink="/doctor-profile">
+        View Profile
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</div>
+<!-- Doctor 6 -->
+<div class="doctor-card">
+
+  <img src="assets/doctor3.jpg" alt="Dr. Anjali Nair" class="doctor-img">
+
+  <div class="doctor-info">
+
+    <h2>Dr. Anjali Nair</h2>
+
+    <p class="special">Gynecologist</p>
+
+    <p>Experience: 9 Years</p>
+
+    <p class="fee">Fee: ₹500</p>
+
+    <div class="btn-group">
+
+      <ion-button size="small" color="primary" routerLink="/appointment">
+        Book Appointment
+      </ion-button>
+
+      <ion-button size="small" fill="outline" color="primary" routerLink="/doctor-profile">
+        View Profile
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</div>
+
+  </div>
+</ion-content>
+
+

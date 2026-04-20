@@ -1,0 +1,77 @@
+<ion-content class="dashboard-content">
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading-screen">
+
+  <div class="spinner">
+    <div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div>
+  </div>
+
+  <p>Loading appointments...</p>
+
+</div>
+
+  <!-- Appointment List -->
+  <div *ngIf="!loading" class="dashboard-container">
+
+    <h2>Appointments List</h2>
+
+    <table class="appointment-table">
+
+      <thead>
+        <tr>
+          <th>Booking ID</th>
+          <th>Patient Name</th>
+          <th>Doctor</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let app of appointments">
+
+          <td>{{app.bookingId}}</td>
+          <td>{{app.patient}}</td>
+          <td>{{app.doctorName}}</td>
+          <td>{{app.date}}</td>
+          <td>{{app.time}}</td>
+
+          <td>
+            <span class="status" [ngClass]="app.status">
+              {{app.status}}
+            </span>
+          </td>
+
+          <td class="action-buttons">
+
+            <button class="edit-btn" (click)="editAppointment(app)">
+              Edit
+            </button>
+
+            <button class="delete-btn" (click)="deleteAppointment(app.id)">
+              Delete
+            </button>
+
+          </td>
+
+        </tr>
+
+        <tr *ngIf="appointments.length === 0">
+          <td colspan="7" class="no-data">
+            No appointments found
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</ion-content>

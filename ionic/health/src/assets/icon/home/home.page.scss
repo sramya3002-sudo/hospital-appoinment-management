@@ -1,0 +1,130 @@
+ion-content {
+  --background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: white;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px 60px;
+  min-height: 80vh;
+}
+
+/* LEFT SIDE */
+.left {
+  max-width: 50%;
+}
+
+.left h1 {
+  font-size: 56px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.left p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+
+.left ion-button {
+  margin-right: 15px;
+  margin-top: 10px;
+}
+
+/* RIGHT SIDE */
+.right {
+  display: grid;
+  grid-template-columns: repeat(2, 220px);
+  gap: 25px;
+}
+
+/* CARD DESIGN */
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  transition: 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.card h2 {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.about-section {
+
+  background: #f8f9fb;
+
+  padding: 80px 20px;
+
+  text-align: center;   /* h2 and paragraph center */
+
+}
+
+
+/* paragraph center and proper width */
+.about-section p {
+
+  max-width: 600px;
+
+  margin: 0 auto 50px auto;
+
+  color: #555;
+
+}
+
+
+/* grid center */
+.features {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, 350px);
+
+  justify-content: center;   /* full grid center */
+
+  gap: 50px;
+
+}
+
+.feature-box {
+
+  text-align: left;
+
+  font-size: 18px;
+  border-radius:12px;
+  font-weight: 500;
+  background: white;
+  padding:20px 25px;
+ box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+ color: #333;
+ transition: all 0.3s ease;
+ cursor: pointer;
+
+}
+.feature-box:hover {
+
+  transform: translateY(-8px);
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+
+  background: #ffffff;
+
+}
+

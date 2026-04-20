@@ -1,0 +1,378 @@
+ion-content {
+  --background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: white;
+  --padding-top: 20px;
+  --padding-bottom: 20px;
+}
+
+
+
+.hero {
+   min-height: calc(100vh - 140px); /* header + footer height adjust */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px;
+
+}
+
+.left {
+  max-width: 50%;
+}
+
+.left h1 {
+  font-size: 56px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color:white;
+}
+
+.left p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  opacity: 0.9;
+  color:white;
+}
+
+.left ion-button {
+  margin-right: 15px;
+  margin-top: 10px;
+}
+.icon {
+  font-size: 28px;
+  color: #bcd4ff;
+  margin-bottom: 10px;
+}
+
+.right {
+  display: grid;
+  grid-template-columns: repeat(2, 220px);
+  gap: 25px;
+}
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  transition: 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color:white;
+}
+
+.card h2 {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 10px;
+
+}
+
+.card p {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.about-section {
+  background: #f8f9fb;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.about-section p {
+  max-width: 600px;
+  margin: 0 auto 50px auto;
+  color: #555;
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, 350px);
+  justify-content: center;
+  gap: 50px;
+}
+
+.feature-box {
+
+  text-align: left;
+  font-size: 18px;
+  border-radius:12px;
+  font-weight: 500;
+  background: white;
+  padding:20px 25px;
+ box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+ color: #333;
+ transition: all 0.3s ease;
+ cursor: pointer;
+
+}
+.feature-box:hover {
+
+  transform: translateY(-8px);
+ box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+ background: #ffffff;
+
+}
+.line1 {
+  color: white;
+}
+
+.line2 {
+  color: rgba(255, 255, 255, 0.7); /* light white like image */
+}
+
+
+.ai-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 14px 20px;
+  background: linear-gradient(135deg,#4e73df,#1cc88a);
+  color: white;
+  border-radius: 30px;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  font-weight: 500;
+}
+
+
+.ai-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ai-modal {
+  width: 350px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.2);
+  // backdrop-filter: blur(15px);
+  color: white;
+  position: relative;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  margin-top: 10px;
+  color:black;
+}
+
+button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+}
+
+.continue-btn {
+  background: #28a745;
+  color: white;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  cursor: pointer;
+}
+.ai-button:hover {
+  transform: scale(1.05);
+}
+/* Floating AI Wrapper */
+.ai-wrapper {
+  position: relative;
+}
+
+/* Main FAB */
+.ai-fab {
+  --background: linear-gradient(135deg,#4e73df,#1cc88a);
+  --color: white;
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  animation: float 3s ease-in-out infinite;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Floating animation */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Glow pulse effect */
+.ai-glow {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(78,115,223,0.4);
+  animation: pulse 2s infinite;
+  z-index: -1;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.ai-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Text style */
+.ai-label {
+  background: white;
+  color: #333;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  animation: fadeSlide 0.5s ease;
+}
+
+/* Slide animation */
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Optional hover effect */
+.ai-container:hover .ai-label {
+  background: #f1f1f1;
+}
+.ai-greeting {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  max-width: 260px;
+  background: white;
+  color: #333;
+  padding: 14px 18px;
+  border-radius: 20px 20px 5px 20px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.25);
+  font-size: 14px;
+  cursor: pointer;
+  animation: slideIn 0.5s ease forwards;
+  z-index: 9999;
+}
+
+/* Chat tail */
+.ai-greeting::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  right: 20px;
+  width: 15px;
+  height: 15px;
+  background: white;
+  transform: rotate(45deg);
+}
+
+/* Slide animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Typing effect */
+.typing-text {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #4e73df;
+  animation: typing 3s steps(40, end), blink 0.7s infinite;
+}
+
+/* Typing animation */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+/* Cursor blink */
+@keyframes blink {
+  50% { border-color: transparent }
+}
+.location-overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.location-modal{
+  background:white;
+  width:420px;
+  height:300px;
+  border-radius:12px;
+  padding:15px;
+  text-align:center;
+}
+
+#map{
+  width:100%;
+  height:220px;
+  border-radius:10px;
+}
+
+.close-btn{
+  margin-top:10px;
+}
+.direction-btn{
+  margin-top:12px;
+  font-weight:600;
+}

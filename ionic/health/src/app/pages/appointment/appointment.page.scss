@@ -1,0 +1,198 @@
+.dashboard-container {
+  padding: 20px;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+.appointment-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.appointment-table th {
+  background: #2563eb;
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+.appointment-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.appointment-table tr:hover {
+  background: #f4f6f9;
+}
+
+/* Status */
+
+.status {
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.Confirmed {
+  background: #dcfce7;
+  color: green;
+}
+
+.Pending {
+  background: #fef3c7;
+  color: orange;
+}
+
+.Cancelled {
+  background: #fee2e2;
+  color: red;
+}
+
+/* Action Buttons */
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: #1d4ed8;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+
+/* No Data */
+
+.no-data {
+  text-align: center;
+  padding: 20px;
+  color: gray;
+}
+// ion-content {
+//   overflow: visible !important;
+// }
+// .swal2-container {
+//   z-index: 99999 !important;
+// }
+// .swal2-popup {
+//   border-radius: 12px;
+//   font-size: 14px;
+// }
+/* SweetAlert always front */
+.swal2-container {
+  z-index: 99999 !important;
+}
+
+.swal2-popup {
+  z-index: 99999 !important;
+}
+.spinner-box{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  height:60vh;
+  font-size:18px;
+}
+// ion-spinner{
+//   display:block;
+//   margin:200px auto;
+//   transform:scale(1.5);
+// }
+// .loading-container{
+//   height:100vh;
+//   display:flex;
+//   flex-direction:column;
+//   justify-content:center;
+//   align-items:center;
+// }
+
+// ion-spinner{
+//   width:60px;
+//   height:60px;
+// }
+
+// .loading-container p{
+//   margin-top:10px;
+//   font-size:18px;
+//   color:#555;
+// }
+.loading-screen{
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:white;
+  z-index:999;
+}
+
+.spinner {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.spinner div {
+  transform-origin: 40px 40px;
+  animation: spinner 1.2s linear infinite;
+}
+
+.spinner div:after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 3px;
+  left: 37px;
+  width: 6px;
+  height: 18px;
+  border-radius: 20%;
+  background: #4da3ff;
+}
+
+.spinner div:nth-child(1){ transform: rotate(0deg); animation-delay:-1.1s;}
+.spinner div:nth-child(2){ transform: rotate(30deg); animation-delay:-1s;}
+.spinner div:nth-child(3){ transform: rotate(60deg); animation-delay:-0.9s;}
+.spinner div:nth-child(4){ transform: rotate(90deg); animation-delay:-0.8s;}
+.spinner div:nth-child(5){ transform: rotate(120deg); animation-delay:-0.7s;}
+.spinner div:nth-child(6){ transform: rotate(150deg); animation-delay:-0.6s;}
+.spinner div:nth-child(7){ transform: rotate(180deg); animation-delay:-0.5s;}
+.spinner div:nth-child(8){ transform: rotate(210deg); animation-delay:-0.4s;}
+.spinner div:nth-child(9){ transform: rotate(240deg); animation-delay:-0.3s;}
+.spinner div:nth-child(10){ transform: rotate(270deg); animation-delay:-0.2s;}
+.spinner div:nth-child(11){ transform: rotate(300deg); animation-delay:-0.1s;}
+.spinner div:nth-child(12){ transform: rotate(330deg); animation-delay:0s;}
+
+@keyframes spinner {
+  0% { opacity:1;}
+  100% { opacity:0;}
+}

@@ -1,0 +1,97 @@
+.payments-content
+{
+  --background: #f4f7fc;
+}
+
+.payments-container
+{
+  padding: 20px;
+}
+
+/* HEADER */
+
+.header
+{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.header h2
+{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#333;
+}
+
+.revenue-box
+{
+  background:#10dc60;
+  color:white;
+  padding:10px 20px;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+.revenue-box span
+{
+  margin-left:10px;
+}
+
+/* TABLE */
+
+.table-box
+{
+  background:white;
+  border-radius:10px;
+  padding:15px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+table
+{
+  width:100%;
+  border-collapse:collapse;
+}
+
+thead
+{
+  background:#f1f5f9;
+}
+
+th
+{
+  padding:12px;
+  text-align:left;
+  font-weight:600;
+}
+
+td
+{
+  padding:12px;
+  border-bottom:1px solid #eee;
+}
+
+.amount
+{
+  font-weight:bold;
+  color:#10dc60;
+}
+
+.paid
+{
+  background:#10dc60;
+  color:white;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:12px;
+}
+
+.empty
+{
+  text-align:center;
+  padding:20px;
+  color:#999;
+}

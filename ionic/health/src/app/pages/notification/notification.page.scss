@@ -1,0 +1,75 @@
+.bell-btn {
+  position: relative;
+}
+
+ion-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+}
+
+.notification-panel {
+  position: absolute;
+  top: 60px;
+  right: 15px;
+  width: 320px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  z-index: 999;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid #eee;
+}
+
+.notification-list {
+  max-height: 250px;
+  overflow-y: auto;   /* 🔥 Scroll here */
+}
+
+.notification-item {
+  display: flex;
+  padding: 15px;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.notification-item:hover {
+  background: #f9fafb;
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+}
+
+/* New Doctor */
+.icon.new {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+/* Doctor Leave */
+.icon.leave {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.content h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.content p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #6b7280;
+}

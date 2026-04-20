@@ -1,0 +1,43 @@
+ion-content {
+  --background: #eef2f7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.booking-card {
+  width: 95%;
+  max-width: 400px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.booking-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+ion-item {
+  margin-bottom: 15px;
+  border-radius: 12px;
+  --background: #f9fafc;
+}
+
+ion-button {
+  margin-top: 10px;
+  --background: #4c8dff;
+  --border-radius: 12px;
+  font-weight: 600;
+}
+
+.success-message {
+  text-align: center;
+  margin-top: 15px;
+  font-weight: 600;
+  color: green;
+}

@@ -1,0 +1,96 @@
+<ion-content class="booking-content">
+  <div class="booking-container">
+
+    <!-- Left Section -->
+    <div class="left-section">
+
+      <!-- ✅ STEPS SECTION (PUT HERE ONLY) -->
+      <div class="steps">
+
+  <!-- Patient -->
+  <div class="step" [class.active]="currentStep >= 1">
+    <div class="circle">
+
+      <!-- show number before complete -->
+      <span *ngIf="currentStep < 1">1</span>
+
+      <!-- show tick after complete -->
+      <span *ngIf="currentStep >= 1">✓</span>
+
+    </div>
+    <span class="label">Patient</span>
+  </div>
+
+  <!-- Doctor -->
+  <div class="step" [class.active]="currentStep >= 2">
+    <div class="circle">
+      <span *ngIf="currentStep < 2">2</span>
+      <span *ngIf="currentStep >= 2">✓</span>
+    </div>
+    <span class="label">Doctor</span>
+  </div>
+
+  <!-- Time -->
+  <div class="step" [class.active]="currentStep >= 3">
+    <div class="circle">
+      <span *ngIf="currentStep < 3">3</span>
+      <span *ngIf="currentStep >= 3">✓</span>
+    </div>
+    <span class="label">Time</span>
+  </div>
+
+  <!-- Done -->
+  <div class="step" [class.active]="currentStep >= 4">
+    <div class="circle">
+      <span *ngIf="currentStep < 4">4</span>
+      <span *ngIf="currentStep >= 4">✓</span>
+    </div>
+    <span class="label">Done</span>
+  </div>
+
+</div>
+
+      <!-- ✅ END STEPS -->
+
+      <h2>Patient Details</h2>
+      <p>Please fill in your information.</p>
+
+      <ion-item>
+        <ion-label position="stacked">Full Name *</ion-label>
+        <ion-input [(ngModel)]="fullName" name="fullName"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Phone Number *</ion-label>
+        <ion-input [(ngModel)]="phone" name="phone"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input [(ngModel)]="email" name="email"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" (click)="continue()" class="continue-btn">
+        Continue →
+      </ion-button>
+
+    </div>
+
+    <!-- Right Section -->
+    <div class="right-section">
+
+      <div class="secure-badge">
+          🔒 Secure Booking
+      </div>
+
+      <h2>Book your visit with ease.</h2>
+
+      <p>
+        Select your preferred doctor and time slot.
+        Receive instant confirmation and reminders.
+      </p>
+
+    </div>
+
+  </div>
+</ion-content>

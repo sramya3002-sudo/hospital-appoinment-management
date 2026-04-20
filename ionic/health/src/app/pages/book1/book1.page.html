@@ -1,0 +1,145 @@
+<ion-content class="booking-content">
+
+  <div class="booking-container">
+
+    <!-- LEFT -->
+    <div class="left-section">
+
+      <!-- BACK -->
+      <div class="back-btn" (click)="goBack()">
+        ← Back
+      </div>
+
+      <!-- STEPS -->
+      <div class="steps">
+
+        <!-- Patient -->
+          <div class="step active">
+          <div class="circle">✓</div>
+          <div class="label active-text">Patient</div>
+        </div>
+
+        <div class="line active"></div>
+
+        <!-- Doctor -->
+        <div class="step"
+             [class.completed]="selectedDoctor !== ''"
+             [class.active]="selectedDoctor !== ''">
+
+          <div class="circle">
+
+            <span *ngIf="selectedDoctor !== ''">✓</span>
+            <span *ngIf="selectedDoctor === ''">2</span>
+
+          </div>
+
+          <div class="label"
+               [class.active-text]="selectedDoctor !== ''">
+            Doctor
+          </div>
+
+        </div>
+
+        <div class="line"></div>
+
+        <!-- Time -->
+        <div class="step">
+          <div class="circle">3</div>
+          <div class="label">Time</div>
+        </div>
+
+        <div class="line"></div>
+
+        <!-- Done -->
+        <div class="step">
+          <div class="circle">4</div>
+          <div class="label">Done</div>
+        </div>
+
+      </div>
+
+      <!-- TITLE -->
+      <h2 class="title">Choose Doctor</h2>
+      <p class="subtitle">Select your specialist.</p>
+
+      <!-- DOCTOR 1 -->
+      <div class="doctor-card"
+           [class.selected]="selectedDoctor === 'sarah'"
+           (click)="selectDoctor('sarah')">
+
+        <div class="avatar red">SJ</div>
+
+        <div>
+          <div class="name">Dr. Sarah Johnson</div>
+          <div class="special">Cardiology</div>
+        </div>
+
+      </div>
+
+      <!-- DOCTOR 2 -->
+      <div class="doctor-card"
+           [class.selected]="selectedDoctor === 'michael'"
+           (click)="selectDoctor('michael')">
+
+        <div class="avatar purple">MC</div>
+
+        <div>
+          <div class="name">Dr. Michael Chen</div>
+          <div class="special">Dermatology</div>
+        </div>
+
+      </div>
+
+      <!-- DOCTOR 3 -->
+      <div class="doctor-card"
+           [class.selected]="selectedDoctor === 'emily'"
+           (click)="selectDoctor('emily')">
+
+        <div class="avatar pink">EW</div>
+
+        <div>
+          <div class="name">Dr. Emily Williams</div>
+          <div class="special">Pediatrics</div>
+        </div>
+
+      </div>
+
+      <!-- DOCTOR 4 -->
+      <div class="doctor-card"
+           [class.selected]="selectedDoctor === 'james'"
+           (click)="selectDoctor('james')">
+
+        <div class="avatar blue">JA</div>
+
+        <div>
+          <div class="name">Dr. James Anderson</div>
+          <div class="special">Neurology</div>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT -->
+    <div class="right-section">
+
+      <div class="secure-badge">
+        🔒Secure Booking
+      </div>
+
+      <h2 class="right-title">
+        Book your visit with ease.
+      </h2>
+
+      <p class="right-text">
+        Select your preferred doctor and time slot.
+        Receive instant confirmation and reminders directly on WhatsApp.
+      </p>
+
+    </div>
+
+  </div>
+
+</ion-content>
+

@@ -1,0 +1,106 @@
+<ion-content fullscreen>
+
+  <div class="login-wrapper">
+
+  
+    <div class="logo-section">
+      <div class="logo-box">
+        <ion-icon name="pulse-outline"></ion-icon>
+      </div>
+      <h1>MediCare</h1>
+      <p>Hospital Appointment System</p>
+    </div>
+
+
+    <div class="login-card">
+
+      <div class="tabs">
+        <span [class.active]="activeTab === 'email'"
+              (click)="switchTab('email')">
+          Email Login
+        </span>
+
+        <span [class.active]="activeTab === 'otp'"
+              (click)="switchTab('otp')">
+          OTP Login
+        </span>
+      </div>
+
+
+      <div *ngIf="activeTab === 'email'">
+
+        <ion-item lines="none">
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+          <ion-input [(ngModel)]="email"
+                     placeholder="Enter Email">
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+          <ion-input [(ngModel)]="password"
+                     type="password"
+                     placeholder="Enter Password">
+          </ion-input>
+        </ion-item>
+
+        <ion-button expand="block"
+                    class="login-btn"
+                    (click)="login()">
+          Login
+        </ion-button>
+
+      </div>
+
+      <div *ngIf="activeTab === 'otp'">
+
+        <ion-item lines="none">
+          <ion-icon name="call-outline" slot="start"></ion-icon>
+          <ion-input [(ngModel)]="mobileNumber"
+                     placeholder="Enter Mobile Number">
+          </ion-input>
+        </ion-item>
+
+        <ion-button expand="block"
+                    class="login-btn"
+                    (click)="sendOtp()">
+          Send OTP
+        </ion-button>
+        <div *ngIf="otpSent" class="otp-container">
+
+          <input maxlength="1"
+                 type="text"
+                 [(ngModel)]="otp1"
+                 (keyup)="moveNext($event,2)">
+
+          <input maxlength="1"
+                 type="text"
+                 [(ngModel)]="otp2"
+                 (keyup)="moveNext($event,3)">
+
+          <input maxlength="1"
+                 type="text"
+                 [(ngModel)]="otp3"
+                 (keyup)="moveNext($event,4)">
+
+          <input maxlength="1"
+                 type="text"
+                 [(ngModel)]="otp4"
+                 (keyup)="moveNext($event,0)">
+
+        </div>
+
+        <ion-button *ngIf="otpSent"
+                    expand="block"
+                    class="login-btn"
+                    (click)="verifyOtp()">
+          Verify OTP
+        </ion-button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>

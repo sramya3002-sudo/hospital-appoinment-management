@@ -1,0 +1,132 @@
+  <ion-content class="booking-content">
+
+    <div class="booking-container">
+
+      <!-- LEFT -->
+      <div class="left-section">
+
+        <!-- BACK -->
+        <div class="back-btn" (click)="goBack()">← Back</div>
+
+
+        <!-- STEPS -->
+        <div class="steps">
+
+          <!-- Patient -->
+          <div class="step completed">
+            <div class="circle completed">✓</div>
+            <div class="label">Patient</div>
+          </div>
+
+          <div class="line completed"></div>
+
+          <!-- Doctor -->
+          <div class="step completed">
+            <div class="circle completed">✓</div>
+            <div class="label">Doctor</div>
+          </div>
+
+          <div class="line"
+              [class.completed]="selectedDate && selectedTime">
+          </div>
+
+          <!-- Time -->
+          <div class="step">
+
+            <div class="circle"
+                [class.completed]="selectedDate && selectedTime">
+
+              <span *ngIf="selectedDate && selectedTime">✓</span>
+              <span *ngIf="!(selectedDate && selectedTime)">3</span>
+
+            </div>
+
+            <div class="label">Time</div>
+
+          </div>
+
+          <div class="line"></div>
+
+          <!-- Done -->
+          <div class="step">
+            <div class="circle">4</div>
+            <div class="label">Done</div>
+          </div>
+
+        </div>
+
+
+        <!-- DOCTOR AVATAR -->
+        <!-- DOCTOR AVATAR -->
+  <div class="doctor-info">
+
+    <div class="avatar" [ngClass]="doctorColor">
+      {{ doctorInitial }}
+    </div>
+
+    <div class="doctor-text">
+      {{ doctorName }}
+    </div>
+
+  </div>
+
+
+        <!-- CALENDAR DATE -->
+        <label>Select Date</label>
+
+        <input type="date"
+              [(ngModel)]="selectedDate"
+              class="calendar-input">
+
+
+        <!-- TIME -->
+        <label>Select Time</label>
+
+        <div class="time-container">
+
+          <div class="time-slot"
+              *ngFor="let time of times"
+              (click)="selectTime(time)"
+              [class.selected]="selectedTime === time">
+
+            {{ time }}
+
+          </div>
+
+        </div>
+
+
+        <!-- CONTINUE BUTTON -->
+        <ion-button expand="block"
+                    class="continue-btn"
+                    [disabled]="!selectedDate || !selectedTime"
+                    (click)="continue()">
+
+          Continue
+
+        </ion-button>
+
+
+      </div>
+
+
+      <!-- RIGHT -->
+      <div class="right-section">
+
+        <div class="secure-badge">
+          🔒 Secure Booking
+        </div>
+
+        <h2>Appointment Summary</h2>
+
+        <p><b>Doctor:</b> {{doctorName}}</p>
+
+        <p><b>Date:</b> {{selectedDate || '-'}}</p>
+
+        <p><b>Time:</b> {{selectedTime || '-'}}</p>
+
+      </div>
+
+    </div>
+
+  </ion-content>

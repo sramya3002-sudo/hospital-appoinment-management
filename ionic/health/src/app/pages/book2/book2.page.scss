@@ -1,0 +1,293 @@
+.booking-content {
+  --background: #f4f6fb;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  height: 100vh;
+}
+
+
+/* MAIN CARD */
+.booking-container {
+
+  display: flex;
+
+  width: 880px;
+  height: 520px;
+
+  margin: auto;
+
+  background: #fff;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+
+}
+
+
+/* LEFT */
+.left-section {
+
+  width: 50%;
+
+  padding: 35px 30px;
+
+}
+
+
+/* RIGHT */
+.right-section {
+
+  width: 50%;
+
+  padding: 40px 35px;
+
+  background: linear-gradient(135deg, #2d6cdf, #1b4db1);
+
+  color: white;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+}
+
+
+/* BACK */
+.back-btn {
+
+  margin-bottom: 20px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+
+}
+
+
+/* STEPS CONTAINER */
+.steps {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-bottom: 28px;
+
+  position: relative;
+
+}
+
+
+/* CENTER LINE */
+.steps::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 19px;
+
+  left: 42px;
+
+  right: 42px;
+
+  height: 2px;
+
+  background: #e0e4ec;
+
+  z-index: 0;
+
+}
+
+
+/* STEP */
+.step {
+
+  text-align: center;
+
+  flex: 1;
+
+  position: relative;
+
+  z-index: 1;
+
+}
+
+
+/* CIRCLE */
+.circle {
+
+  width: 38px;
+
+  height: 38px;
+
+  border-radius: 50%;
+
+  background: #e0e4ec;
+
+  color: #666;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  margin: auto;
+
+  font-weight: 600;
+
+  font-size: 16px;
+
+}
+
+
+/* BLUE ACTIVE */
+.circle.completed {
+
+  background: #2d6cdf;
+
+  color: white;
+
+}
+
+
+/* LABEL */
+.label {
+
+  font-size: 13px;
+
+  margin-top: 6px;
+
+}
+
+
+/* DOCTOR INFO */
+.doctor-info {
+
+  display: flex;
+
+  align-items: center;
+
+  margin-bottom: 20px;
+
+}
+
+
+/* AVATAR */
+.avatar {
+
+  width: 42px;
+
+  height: 42px;
+
+  border-radius: 50%;
+
+  background: #2d6cdf;
+
+  color: white;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  margin-right: 12px;
+
+  font-weight: bold;
+
+}
+
+
+/* CALENDAR */
+.calendar-input {
+
+  width: 100%;
+
+  padding: 10px;
+
+  border-radius: 8px;
+
+  border: 1px solid #e0e4ec;
+
+  margin-bottom: 20px;
+
+}
+
+
+/* TIME */
+.time-container {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+}
+
+
+.time-slot {
+
+  padding: 10px 15px;
+
+  border: 1px solid #e0e4ec;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+}
+
+
+.time-slot.selected {
+
+  background: #2d6cdf;
+
+  color: white;
+
+}
+
+
+/* BUTTON */
+.continue-btn {
+
+  margin-top: 20px;
+
+  --background: #2d6cdf;
+
+}
+
+
+/* BADGE */
+.secure-badge {
+
+  background: rgba(255,255,255,0.2);
+
+  padding: 6px 14px;
+
+  border-radius: 14px;
+
+  font-size: 13px;
+
+  margin-bottom: 18px;
+
+  width: fit-content;
+
+}
+.red { background: #ef4444; }
+
+.purple { background: #8b5cf6; }
+
+.pink { background: #ec4899; }
+
+.blue { background: #3b82f6; }
